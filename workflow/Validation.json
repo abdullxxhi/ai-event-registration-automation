@@ -1,0 +1,458 @@
+{
+  "name": "Validation",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "14TG_VgC7_wNPT9goRxl_L2eJwL_9r7t-zbqvVwJvZ78",
+          "mode": "list",
+          "cachedResultName": "Re-Test (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14TG_VgC7_wNPT9goRxl_L2eJwL_9r7t-zbqvVwJvZ78/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1027229088,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14TG_VgC7_wNPT9goRxl_L2eJwL_9r7t-zbqvVwJvZ78/edit#gid=1027229088"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        80
+      ],
+      "id": "a3754f47-5aac-405c-b147-5096374dd3fd",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "8qhKmcUjBGgmDZ1Z",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const prefix = \"AI2026-\";\n\nreturn items.map(item => {\n\n  const randomCode = Math.random()\n    .toString(36)\n    .substring(2, 8)\n    .toUpperCase();\n\n  item.json.registrationId = prefix + randomCode;\n\n  return item;\n\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        80
+      ],
+      "id": "caca5840-a116-414e-ba27-ce4f612a629c",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "14TG_VgC7_wNPT9goRxl_L2eJwL_9r7t-zbqvVwJvZ78",
+          "mode": "list",
+          "cachedResultName": "Re-Test (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14TG_VgC7_wNPT9goRxl_L2eJwL_9r7t-zbqvVwJvZ78/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1027229088,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14TG_VgC7_wNPT9goRxl_L2eJwL_9r7t-zbqvVwJvZ78/edit#gid=1027229088"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $json.Email }}",
+            "Registration ID": "={{ $json.registrationId }}",
+            "row_number": 0
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Attendance Type",
+              "displayName": "Attendance Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Age",
+              "displayName": "Age",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Registration ID",
+              "displayName": "Registration ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        80
+      ],
+      "id": "0c4fa195-c383-4f5c-8fe1-e13e759b40a7",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "kGVwtbLndBAXwmwE",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "14TG_VgC7_wNPT9goRxl_L2eJwL_9r7t-zbqvVwJvZ78",
+          "mode": "list",
+          "cachedResultName": "Re-Test (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14TG_VgC7_wNPT9goRxl_L2eJwL_9r7t-zbqvVwJvZ78/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1027229088,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14TG_VgC7_wNPT9goRxl_L2eJwL_9r7t-zbqvVwJvZ78/edit#gid=1027229088"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        80
+      ],
+      "id": "95a16d0f-9c19-4206-b36d-0b4414b47363",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": false,
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "kGVwtbLndBAXwmwE",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "048b65ff-8781-4756-871f-34ab42b73e7c",
+              "leftValue": "={{ $json.row_number }}",
+              "rightValue": 4,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        896,
+        80
+      ],
+      "id": "dcaec538-e795-49c8-aa48-1cfdaa2bc67a",
+      "name": "Capacity Check"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "You've Been Added to Our Waiting List!",
+        "emailType": "text",
+        "message": "=Dear {{ $json[\"Full Name\"] }},\n\nThank you for registering for the AI Innovation Summit 2026.\n\nDue to overwhelming interest, all confirmed seats have been filled.\n\nThe good news is that you have been successfully added to our waiting list.\n\nIf a confirmed attendee cancels or additional seats become available, we'll contact you immediately using this email address.\n\nThank you for your interest, and we appreciate your patience.\n\nBest regards,\nAI Innovation Summit Team",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1152,
+        64
+      ],
+      "id": "d894b4a6-31b9-4e96-ae28-1a62efb9797f",
+      "name": "Wait List",
+      "webhookId": "052cbafe-1e40-48c0-8e43-d9b7097c1f35",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Yops2ouF4vJfB2zJ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "cf74cdac-34ef-4df8-b098-f3fb6dbe1987",
+              "leftValue": "={{ $json.Location }}",
+              "rightValue": "Nigeria",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        896,
+        304
+      ],
+      "id": "d0181ba8-b4cd-41a1-b575-7c6ffc12efc9",
+      "name": "In or Outside Nigeria"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "🎉 Your Registration is Confirmed! AI Innovation Summit 2026",
+        "emailType": "text",
+        "message": "=Dear {{ $json[\"Full Name\"] }},\n\nCongratulations! 🎉\n\nYour registration for the AI Innovation Summit 2026 has been confirmed.\n\nRegistration ID: {{ $json[\"Registration ID\"] }}\n\nAttendance Type:\nPhysical (Nigeria)\n\nVenue:\nTech Innovation Hub\nVictoria Island, Lagos, Nigeria\n\nDate:\nSaturday, 12 September 2026\n\nTime:\n10:00 AM (WAT)\n\nPlease arrive at least 30 minutes before the event begins and have your Registration ID available during check-in.\n\nWe look forward to welcoming you to an exciting day of AI, innovation, networking, and learning.\n\nBest regards,\n\nAI Innovation Summit Team",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1216,
+        288
+      ],
+      "id": "04f123f8-d7f0-4610-90d2-f6644d2c330c",
+      "name": "Physical Invitation",
+      "webhookId": "0be06dce-5db6-46e8-a60f-91cb4dabfb4c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Yops2ouF4vJfB2zJ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "🎉 Virtual Registration Confirmed!  AI Innovation Summit 2026",
+        "emailType": "text",
+        "message": "=Dear {{ $json[\"Full Name\"] }},\n\nCongratulations! 🎉\n\nYour registration for the AI Innovation Summit 2026 has been confirmed.\n\nRegistration ID: {{ $json[\"Registration ID\"] }}\n\nAttendance Type:\nVirtual\n\nJoin Meeting:\nhttps://zoom.us/j/xxxxxxxxxx\n\nDate:\nSaturday, 12 September 2026\n\nTime:\n10:00 AM (WAT)\n\nPlease join the meeting at least 10 minutes before the event begins.\n\nWe're excited to have you join us from wherever you are in the world.\n\nBest regards,\n\nAI Innovation Summit Team",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        976,
+        528
+      ],
+      "id": "59bf73f2-8aa2-4d71-a317-012f806071ee",
+      "name": "Virtual Confirmation",
+      "webhookId": "378299bb-2e52-4f03-a99a-309a8be28a6e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Yops2ouF4vJfB2zJ",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Capacity Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Capacity Check": {
+      "main": [
+        [
+          {
+            "node": "Wait List",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "In or Outside Nigeria",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "In or Outside Nigeria": {
+      "main": [
+        [
+          {
+            "node": "Physical Invitation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Virtual Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "866e4c75-d8a8-49ff-a1a1-232617911973",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "558d88703fb65b2d0e44613bc35916258b0f0bf983c5d4730c00c424b77ca36a"
+  },
+  "nodeGroups": [],
+  "id": "cVqj1kNns8wb2i6s",
+  "tags": []
+}
