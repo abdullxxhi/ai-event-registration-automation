@@ -29,7 +29,7 @@ An end-to-end event registration workflow built with **n8n** that automates atte
 
 ## 🔄 Workflow Overview
 
-![Workflow](screenshots/workflow-overview.png)
+![Workflow](screenshots/workflow.png)
 
 ---
 
