@@ -35,7 +35,7 @@ An end-to-end event registration workflow built with **n8n** that automates atte
 
 ## 📸 Project Screenshots
 
-## Workflow Dashboar
+## Workflow Dashboard
 
 ![Workflow](screenshots/workflow.png)
 
@@ -49,11 +49,11 @@ An end-to-end event registration workflow built with **n8n** that automates atte
 
 ### Virtual Confirmation Email
 
-![Virtual Email](screenshots/virtual-confirmation.JPG)
+![Virtual Email](screenshots/virtual-confirmation.jpg)
 
 ### Waitlist Email
 
-![Waitlist Email](screenshots/waitlist.JPG)
+![Waitlist Email](screenshots/waitlist.jpg)
 
 ---
 
